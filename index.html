@@ -13,6 +13,10 @@
 <meta property="og:title" content="Shqip Live — Të gjitha lajmet. Një ekran.">
 <meta property="og:description" content="18 faqe zyrtare shqiptare dhe 6 kanale lajmesh live, në një vend.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://erionnezha.github.io/shqiplive/">
+<meta property="og:locale" content="sq_AL">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://erionnezha.github.io/shqiplive/">
 <script>try{var t=localStorage.getItem("shqiplive_theme");if(t==="light")document.documentElement.setAttribute("data-theme","light");else if(!t){var h=+new Date().toLocaleString("en-US",{hour:"numeric",hour12:false,timeZone:"Europe/Tirane"});if(h>=7&&h<20)document.documentElement.setAttribute("data-theme","light")}}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -407,7 +411,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
     <div class="side reveal">
       <span class="eyebrow">02 — Në 1 minutë</span>
       <h2 class="h2" id="minH" style="font-size:clamp(40px,4.6vw,66px)">Pesë lajmet e ditës. <span class="it">Pa scroll të pafund.</span></h2>
-      <p class="lead" id="sumLead">Përmbledhja e 29 tetorit 2026 — vetëm fakte të shkurtra dhe lidhje te burimet zyrtare.</p>
+      <p class="lead" id="sumLead">Përmbledhja e ditës — vetëm fakte të shkurtra dhe lidhje te burimet zyrtare.</p>
       <div class="hero-cta">
         <button class="pill sm" id="coverBtn" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2" width="11" height="20" rx="2.5"/><path d="M10 6h4"/></svg><span>Kopertina për Story</span></button>
         <button class="pill sm" id="speakBtn" type="button" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span>Dëgjo në 1 minutë</span></button>
@@ -421,7 +425,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
   <div class="wrap">
     <div class="sec-head reveal">
       <div class="t"><span class="eyebrow">03 — Lajmi i ditës</span><h2 class="h2" id="ditaH">Një lajm. <span class="it" id="voiceCount">Nëntë zëra.</span></h2></div>
-      <p class="lead" id="ditaLead">Seanca plenare në kaos, 29 tetor 2026. Shiko si e titullon secili burim, krah për krah — klikimi hap faqen zyrtare.</p>
+      <p class="lead" id="ditaLead">Lajmi më i mbuluar i ditës. Shiko si e titullon secili burim, krah për krah — klikimi hap faqen zyrtare.</p>
     </div>
     <div class="voices reveal" id="voices"></div>
   </div>
@@ -746,17 +750,17 @@ function summaryItems(){
     desc:c.mem.length>1?("Si e titullon "+c.mem[1].src+": “"+c.mem[1].title+"”"):("Për momentin vetëm te "+c.seed.src+"."),
     meta:c.mem.length+(c.mem.length===1?" burim":" burime")+" e mbulojnë",
     links:c.mem.map(m=>({name:m.src,url:linkOf(m)}))}));
-  return daySummary.map(s=>({title:s.t,src:s.links[0],desc:s.d,meta:"29 tetor 2026",links:s.links.map(l=>({name:l,url:srcUrl(l)}))}));
+  return daySummary.map(s=>({title:s.t,src:s.links[0],desc:s.d,meta:new Date().toLocaleDateString("sq-AL",{day:"numeric",month:"long",year:"numeric"}),links:s.links.map(l=>({name:l,url:srcUrl(l)}))}));
 }
 function renderSummary(){
   const items=summaryItems();
-  $("#sumLead").textContent=autoClusters?"Ndërtohet vetë nga titujt live — renditur sipas sa burime e mbulojnë lajmin. Përditësohet çdo 5 minuta.":"Përmbledhja e 29 tetorit 2026 — vetëm fakte të shkurtra dhe lidhje te burimet zyrtare.";
+  $("#sumLead").textContent=autoClusters?"Ndërtohet vetë nga titujt live — renditur sipas sa burime e mbulojnë lajmin. Përditësohet çdo 5 minuta.":"Përmbledhja e ditës — vetëm fakte të shkurtra dhe lidhje te burimet zyrtare.";
   $("#sumList").innerHTML=items.map((s,i)=>'<li><span class="num">0'+(i+1)+'</span><div class="body"><span class="eyebrow">'+esc(s.meta)+'</span><h3 class="clamp3">'+esc(s.title)+'</h3><p class="clamp2">'+esc(s.desc)+'</p><div class="srcs">'+s.links.map(l=>'<a href="'+esc(l.url)+'" target="_blank" rel="noopener">'+esc(l.name)+' ↗</a>').join("")+'</div></div></li>').join("");
 }
 function renderStory(){
   const w=["Një","Dy","Tre","Katër","Pesë","Gjashtë","Shtatë","Tetë","Nëntë","Dhjetë"];let list,lead;
   if(autoClusters){const c=autoClusters[0];list=c.mem.map(m=>({src:m.src,title:m.title,url:linkOf(m)}));lead="Sot, automatikisht: "+(c.topic.length?"“"+c.topic.join(" · ")+"”":"lajmi më i mbuluar")+" — "+c.mem.length+" burime e kanë. Shiko si e titullon secili, krah për krah."}
-  else{list=storyCoverage.map(c=>({src:c.src,title:c.title,url:srcUrl(c.src)}));lead="Seanca plenare në kaos, 29 tetor 2026. Shiko si e titullon secili burim, krah për krah — klikimi hap faqen zyrtare."}
+  else{list=storyCoverage.map(c=>({src:c.src,title:c.title,url:srcUrl(c.src)}));lead="Lajmi më i mbuluar i ditës. Shiko si e titullon secili burim, krah për krah — klikimi hap faqen zyrtare."}
   $("#voiceCount").textContent=(w[list.length-1]||list.length)+(list.length===1?" zë.":" zëra.");
   $("#ditaLead").textContent=lead;
   $("#voices").innerHTML=list.map((c,i)=>'<a class="voice" href="'+esc(c.url)+'" target="_blank" rel="noopener"><span class="vh"><span class="eyebrow">'+esc(c.src)+'</span><span class="eyebrow">0'+(i+1)+'</span></span><h3 class="clamp3">'+esc(c.title)+'</h3><span class="go">Lexo te '+esc(c.src)+' '+ICO.ext+'</span></a>').join("");

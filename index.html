@@ -491,7 +491,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
     <div class="bigword" aria-hidden="true">Shqip <i>Live</i></div>
     <div class="foot-row">
       <span>Titujt hapen gjithmonë te burimi zyrtar. Nuk kopjojmë tekst artikujsh dhe nuk sajojmë linke.</span>
-      <nav aria-label="Fundi i faqes"><a href="kontakt.html">Na kontaktoni</a><a href="privacy.html">Privacy Policy</a><a href="mailto:erionnezhaa@gmail.com">erionnezhaa@gmail.com</a><span class="credit">Created by <a href="https://t.me/ErionNezhaBot?start=brief" target="_blank" rel="noopener">Mr.Erionxx</a> · © 2026</span></nav>
+      <nav aria-label="Fundi i faqes"><a href="kontakt.html">Na kontaktoni</a><a href="privacy.html">Privacy Policy</a><a href="mailto:erionnezhaa@gmail.com">erionnezhaa@gmail.com</a><span class="credit">Krijuar nga Erion Nezha · <a href="https://t.me/ErionNezhaBot?start=brief" target="_blank" rel="noopener">Mr.Erionxx</a> · © 2026</span></nav>
     </div>
   </div>
 </footer>
@@ -641,7 +641,7 @@ function titlesFor(name){
 function isSaved(t){return savedTitles().some(x=>x.title===t)}
 function hlItem(src,it){
   const on=isSaved(it.title);
-  return '<li class="hl">'+(it.time?'<span class="tm">'+esc(it.time)+'</span>':'')+(it.img?'<img class="th" src="'+esc(it.img)+'" alt="" loading="lazy" onerror="this.remove()">':'')+(it.isNew?'<span class="newtag">I RI</span>':'')+'<a href="'+esc(it.url)+'" target="_blank" rel="noopener">'+esc(it.title)+'</a><span class="act">'+
+  return '<li class="hl">'+(it.time?'<span class="tm">'+esc(it.time)+'</span>':'')+(it.img?'<img class="th" src="'+esc(it.img)+'" alt="'+esc(it.title||'')+'" loading="lazy" onerror="this.remove()">':'')+(it.isNew?'<span class="newtag">I RI</span>':'')+'<a href="'+esc(it.url)+'" target="_blank" rel="noopener">'+esc(it.title)+'</a><span class="act">'+
    '<button class="ib sm'+(on?' on':'')+'" type="button" data-save data-src="'+esc(src)+'" data-title="'+esc(it.title)+'" data-link="'+esc(it.url)+'" aria-pressed="'+on+'" aria-label="'+(on?'Hiq nga të ruajturat':'Ruaj titullin')+'">'+ICO.save+'</button>'+
    '<button class="ib sm" type="button" data-share data-src="'+esc(src)+'" data-title="'+esc(it.title)+'" aria-label="Krijo foto për ndarje">'+ICO.share+'</button></span></li>';
 }
